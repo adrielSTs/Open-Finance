@@ -465,35 +465,69 @@ export default function App() {
       />
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Bar: View title on left, centered app name + month switcher, primary actions on right */}
-        <header className="min-h-[88px] bg-neutral-950 border-b border-neutral-800 px-3 sm:px-8 py-3 grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4 sticky top-0 z-30">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-1 text-neutral-400 hover:text-white hover:bg-neutral-900 rounded-lg cursor-pointer shrink-0"
-              aria-label="Abrir menu"
-            >
-              <Menu className="w-5 h-5" />
-            </button>
+        {/* Top Bar: Row 1 (Menu/Title | Open Finance | Actions), Row 2 (Centered Month Switcher) */}
+        <header className="bg-neutral-950 border-b border-neutral-800 px-3 sm:px-8 py-3 lg:sticky lg:top-0 z-30">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                className="lg:hidden p-2 -ml-1 text-neutral-400 hover:text-white hover:bg-neutral-900 rounded-lg cursor-pointer shrink-0"
+                aria-label="Abrir menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
 
-            <span className="text-sm font-medium text-neutral-400 truncate hidden sm:inline">
-              {VIEW_TITLES[activeView]}
-            </span>
+              <span className="text-sm font-medium text-neutral-400 truncate hidden md:inline">
+                {VIEW_TITLES[activeView]}
+              </span>
+            </div>
+
+            <div className="justify-self-center">
+              <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap leading-none">
+                Open Finance
+              </span>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 shrink-0">
+              <PWAInstallButton variant="header" />
+              {activeView !== 'vacation' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleExportCSV}
+                    disabled={debts.length === 0 && baseSalary === 0}
+                    className="h-9 px-3 text-xs font-medium text-white bg-neutral-900 border border-neutral-700 hover:bg-neutral-800 disabled:opacity-40 disabled:pointer-events-none rounded-lg transition-colors hidden lg:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Exportar CSV</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingDebt(null);
+                      setModalOpen(true);
+                    }}
+                    className="h-9 px-3 sm:px-4 text-xs font-semibold text-black bg-white hover:bg-neutral-200 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="hidden sm:inline">Nova Dívida</span>
+                    <span className="sm:hidden">Nova</span>
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
-          <div className="justify-self-center flex flex-col items-center gap-1.5">
-            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-white whitespace-nowrap leading-none">
-              Open Finance
-            </span>
-
+          <div className="flex justify-center pt-2.5">
             {activeView === 'vacation' ? (
               <span className="text-xs font-medium text-neutral-400 whitespace-nowrap">
                 Organização de Férias (Separada)
               </span>
             ) : (
               <div
-                className="flex items-center gap-1 sm:gap-2 bg-neutral-900 border border-neutral-800 rounded-lg px-1.5 py-1"
+                className="flex items-center gap-1.5 sm:gap-2 bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1"
                 aria-label="Seleção de mês de referência"
               >
                 <button
@@ -505,7 +539,7 @@ export default function App() {
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-xs sm:text-sm font-semibold text-white whitespace-nowrap px-1.5 sm:px-2.5 min-w-[110px] sm:min-w-[132px] text-center">
+                <span className="text-xs sm:text-sm font-semibold text-white whitespace-nowrap px-2 min-w-[126px] sm:min-w-[144px] text-center">
                   {formatMonthLabel(activeMonth)}
                 </span>
                 <button
@@ -518,36 +552,6 @@ export default function App() {
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
-            )}
-          </div>
-
-          <div className="flex items-center justify-end gap-2.5 shrink-0">
-            <PWAInstallButton variant="header" />
-            {activeView !== 'vacation' && (
-              <>
-                <button
-                  type="button"
-                  onClick={handleExportCSV}
-                  disabled={debts.length === 0 && baseSalary === 0}
-                  className="h-9 px-3.5 text-xs font-medium text-white bg-neutral-900 border border-neutral-700 hover:bg-neutral-800 disabled:opacity-40 disabled:pointer-events-none rounded-lg transition-colors hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Exportar CSV</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingDebt(null);
-                    setModalOpen(true);
-                  }}
-                  className="h-9 px-3 sm:px-4 text-xs font-semibold text-black bg-white hover:bg-neutral-200 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="hidden sm:inline">Nova Dívida</span>
-                  <span className="sm:hidden">Nova</span>
-                </button>
-              </>
             )}
           </div>
         </header>

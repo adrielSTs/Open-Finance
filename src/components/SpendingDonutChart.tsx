@@ -74,9 +74,9 @@ export function SpendingDonutChart({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="flex flex-col xl:flex-row gap-6 items-center xl:items-start">
           {/* Interactive SVG Donut */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+          <div className="shrink-0 flex flex-col items-center justify-center">
             <div className="relative w-[200px] h-[200px]">
               <svg
                 width={size}
@@ -151,7 +151,7 @@ export function SpendingDonutChart({
           </div>
 
           {/* Ranked Category List */}
-          <div className="lg:col-span-7 divide-y divide-neutral-800">
+          <div className="w-full flex-1 min-w-0 divide-y divide-neutral-800">
             {breakdown.map((item, index) => {
               const isSelected = selectedCategory === item.category.id;
               return (

@@ -219,8 +219,120 @@ export function DebtTable({
           )}
         </div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+        <>
+          {/* Mobile Stacked Cards (< 640px) */}
+          <div className="sm:hidden divide-y divide-neutral-800/80">
+            {filteredDebts.map((debt) => {
+              const cat = CATEGORIES[debt.category] ?? CATEGORIES.outros;
+              const pctSalary = baseSalary > 0 ? (debt.amount / baseSalary) * 100 : 0;
+              const isCard = debt.category === 'cartao' || Boolean(debt.purchases && debt.purchases.length > 0);
+              const purchaseCount = debt.purchases?.length ?? 0;
+
+              return (
+                <div
+                  key={debt.id}
+                  onClick={() => {
+                    if (isCard) onOpenCardDrawer(debt);
+                  }}
+                  className={`p-4 space-y-2.5 ${isCard ? 'cursor-pointer active:bg-neutral-900' : ''}`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-md flex items-center justify-center text-white shrink-0 mt-0.5"
+                        style={{ backgroundColor: cat.color }}
+                      >
+                        <CategoryIcon category={debt.category} className="w-3.5 h-3.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1 font-medium text-sm text-white">
+                          <span className="truncate">{debt.name}</span>
+                          {isCard && <ChevronRight className="w-3.5 h-3.5 text-neutral-400 shrink-0" aria-hidden="true" />}
+                        </div>
+                        <div className="text-xs text-neutral-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                          <span>{cat.shortLabel}</span>
+                          {isCard && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="text-neutral-300">
+                                {purchaseCount > 0 ? `${purchaseCount} compras` : 'Abrir gaveta'}
+                              </span>
+                            </>
+                          )}
+                          {!isCard && debt.isRecurring && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="text-neutral-300">Fixa</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-right shrink-0">
+                      <div className="text-sm font-mono tabular-nums font-semibold text-red-400">
+                        -{formatBRL(debt.amount)}
+                      </div>
+                      {baseSalary > 0 && (
+                        <div className="text-[11px] font-mono tabular-nums text-neutral-500">
+                          {formatPercent(pctSalary)}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleStatus(debt.id);
+                      }}
+                      className={`inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer ${
+                        debt.status === 'pago' ? 'text-emerald-400' : 'text-neutral-400'
+                      }`}
+                    >
+                      {debt.status === 'pago' ? (
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      ) : (
+                        <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      )}
+                      <span>{debt.status === 'pago' ? 'Pago' : 'Pendente'}</span>
+                    </button>
+
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onEdit(debt);
+                        }}
+                        className="p-1.5 text-neutral-400 hover:text-white rounded-md cursor-pointer"
+                        aria-label={`Editar ${debt.name}`}
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onDelete(debt.id);
+                        }}
+                        className="p-1.5 text-neutral-400 hover:text-red-400 rounded-md cursor-pointer"
+                        aria-label={`Excluir ${debt.name}`}
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop / Tablet Table (>= 640px) */}
+          <div className="hidden sm:block overflow-x-auto">
+            <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-neutral-800 bg-neutral-900/70 text-xs font-medium text-neutral-400">
                 <th className="py-2.5 pl-5 pr-3">
@@ -423,6 +535,7 @@ export function DebtTable({
             </tbody>
           </table>
         </div>
+        </>
       )}
     </div>
   );

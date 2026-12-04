@@ -857,8 +857,8 @@ export function VacationView({ plan, onUpdatePlan }: VacationViewProps) {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center flex-1">
-              <div className="md:col-span-5 flex flex-col items-center justify-center">
+            <div className="flex flex-col xl:flex-row gap-6 items-center xl:items-start flex-1">
+              <div className="shrink-0 flex flex-col items-center justify-center">
                 <div className="relative w-[188px] h-[188px]">
                   <svg
                     width={donutSize}
@@ -916,7 +916,7 @@ export function VacationView({ plan, onUpdatePlan }: VacationViewProps) {
                 </div>
               </div>
 
-              <div className="md:col-span-7 space-y-2">
+              <div className="w-full flex-1 min-w-0 space-y-2">
                 {breakdown.map((item, idx) => {
                   const Icon = item.meta.icon;
                   const isSelected = selectedCategory === item.meta.id;
