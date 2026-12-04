@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { AppView } from '../types/finance';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface SidebarProps {
   activeView: AppView;
@@ -42,9 +43,16 @@ export function Sidebar({
     <div className="flex flex-col h-full bg-neutral-950 border-r border-neutral-800 w-64">
       {/* Brand Zone */}
       <div className="h-[88px] px-6 flex items-center justify-between border-b border-neutral-800 shrink-0">
-        <span className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
-          Open Finance
-        </span>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <img
+            src="/pwa-512x512.png"
+            alt="Open Finance"
+            className="w-8 h-8 rounded-lg object-cover border border-neutral-800 shrink-0"
+          />
+          <span className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
+            Open Finance
+          </span>
+        </div>
         <button
           type="button"
           onClick={onCloseMobile}
@@ -104,6 +112,7 @@ export function Sidebar({
 
       {/* Quiet Data Actions Footer */}
       <div className="p-4 border-t border-neutral-800 space-y-2">
+        <PWAInstallButton variant="sidebar" />
         <button
           type="button"
           onClick={onLoadSample}

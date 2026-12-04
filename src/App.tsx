@@ -48,6 +48,8 @@ import { InstallmentsView } from './components/InstallmentsView';
 import { SimulatorView } from './components/SimulatorView';
 import { VacationView } from './components/VacationView';
 import { CardPurchasesDrawer } from './components/CardPurchasesDrawer';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 const STORAGE_KEY = 'saldoclaro_ledgers_v1';
 const VACATION_STORAGE_KEY = 'saldoclaro_vacation_v1';
@@ -520,6 +522,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center justify-end gap-2.5 shrink-0">
+            <PWAInstallButton variant="header" />
             {activeView !== 'vacation' && (
               <>
                 <button
@@ -877,6 +880,8 @@ export default function App() {
         onUpdatePurchases={handleUpdatePurchases}
         onGoToInstallments={() => setActiveView('installments')}
       />
+
+      <OfflineIndicator />
     </div>
   );
 }
