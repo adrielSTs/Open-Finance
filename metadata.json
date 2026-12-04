@@ -1,0 +1,6 @@
+{
+  "name": "SaldoClaro",
+  "description": "Sistema de controle salarial com subtração automática de dívidas e análise de gastos por categoria como cartão de crédito, casa e lazer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
